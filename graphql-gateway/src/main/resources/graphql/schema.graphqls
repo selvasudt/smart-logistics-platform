@@ -1,0 +1,40 @@
+type Query {
+    getShipment(trackingId: ID!): Shipment
+    getTrackingHistory(trackingId: ID!): [LocationUpdate]
+    calculateShippingCost(distanceKm: Float!, weightKg: Float!, originZip: String, targetZip: String): PriceResponse
+}
+
+type Mutation {
+    createShipment(input: ShipmentInput!): Shipment
+}
+
+type Subscription {
+    trackingUpdates(trackingId: ID!): LocationUpdate
+}
+
+type Shipment {
+    trackingId: ID!
+    senderId: String!
+    recipientId: String!
+    status: String!
+    cost: Float
+}
+
+input ShipmentInput {
+    senderId: String!
+    recipientId: String!
+    weightKg: Float!
+}
+
+type LocationUpdate {
+    trackingId: ID!
+    latitude: Float!
+    longitude: Float!
+    timestamp: Float!
+}
+
+type PriceResponse {
+    calculatedPrice: Float!
+    currency: String!
+    surgeActive: Boolean!
+}

@@ -1,0 +1,42 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up JDK 17
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        
+    - name: Build Shipment Service
+      working-directory: ./shipment-service
+      run: mvn clean verify
+      
+    - name: Build Tracking Service (with gRPC code gen)
+      working-directory: ./tracking-service
+      run: mvn clean verify
+
+    - name: Build Gateway
+      working-directory: ./graphql-gateway
+      run: mvn clean verify
+      
+    - name: Node Setup for Frontend
+      uses: actions/setup-node@v3
+      with:
+        node-version: '20'
+        
+    - name: Build Frontend
+      working-directory: ./frontend-app
+      run: |
+        npm ci
+        npm run build

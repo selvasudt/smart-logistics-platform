@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: graphql-gateway
+  graphql:
+    websocket:
+      path: /graphql
+    graphiql:
+      enabled: true
+
+grpc:
+  client:
+    tracking-service:
+      address: 'static://localhost:9090'
+      negotiation-type: plaintext
+    pricing-service:
+      address: 'static://localhost:9091'
+      negotiation-type: plaintext
+
+shipment-service:
+  url: 'http://localhost:8081'
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus

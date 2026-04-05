@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.logistics.pricing.grpc";
+option java_outer_classname = "PricingProto";
+
+package pricing;
+
+service PricingService {
+  rpc CalculatePrice(PriceRequest) returns (PriceResponse);
+}
+
+message PriceRequest {
+  double distance_km = 1;
+  double weight_kg = 2;
+  string origin_zip = 3;
+  string target_zip = 4;
+}
+
+message PriceResponse {
+  double calculated_price = 1;
+  string currency = 2;
+  bool surge_active = 3;
+}

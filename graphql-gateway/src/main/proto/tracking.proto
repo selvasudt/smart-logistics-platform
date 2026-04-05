@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.logistics.tracking.grpc";
+option java_outer_classname = "TrackingProto";
+
+package tracking;
+
+service TrackingService {
+  // Bi-directional stream for delivery agents
+  rpc StreamTrackingUpdates(stream LocationUpdate) returns (stream TrackingAck);
+  // Fetch history
+  rpc GetTrackingHistory(TrackingRequest) returns (TrackingResponse);
+}
+
+message LocationUpdate {
+  string tracking_id = 1;
+  double latitude = 2;
+  double longitude = 3;
+  int64 timestamp = 4;
+}
+
+message TrackingAck {
+  string tracking_id = 1;
+  bool success = 2;
+}
+
+message TrackingRequest {
+  string tracking_id = 1;
+}
+
+message TrackingResponse {
+  string tracking_id = 1;
+  repeated LocationUpdate path = 2;
+}
